@@ -1,0 +1,54 @@
+<a-entity id="flashlight" position="0 0 0">
+              <a-entity light="type: spot; intensity: 2.5; angle: 25; penumbra: 0.3; distance: 20; castShadow: true" rotation="-90 0 0"></a-entity>
+              <a-cone height="4" radius-bottom="1.2" radius-top="0.05" position="0 0 -2" rotation="90 0 0" 
+                      material="color: #fff; opacity: 0.15; transparent: true; shader: flat"></a-cone>
+              <a-cylinder radius="0.03" height="0.15" color="#222" rotation="90 0 0"></a-cylinder>
+          </a-entity>
+      </a-entity>
+
+      <a-entity waist-belt>
+          <a-entity position="0 -0.2 -0.25">
+              <a-box width="0.4" height="0.05" depth="0.1" color="#111"></a-box>
+              <a-sphere id="slot1" position="-0.1 0 0.06" radius="0.035" color="#00ff00" material="emissive: #00ff00; emissiveIntensity: 0.2"></a-sphere>
+              <a-sphere id="slot2" position="0.1 0 0.06" radius="0.035" color="#00ff00" material="emissive: #00ff00; emissiveIntensity: 0.2"></a-sphere>
+          </a-entity>
+      </a-entity>
+    </a-entity>
+
+    <a-entity position="-5 0 -8">
+        <a-box width="0.8" height="0.8" depth="0.5" color="#151515"></a-box>
+        <a-box position="0 0.6 0" width="0.4" height="0.4" depth="0.4" color="#000" material="emissive: #333"></a-box>
+        <a-text value="SAFE_01" position="0 1 0" align="center" scale="0.5 0.5 0.5"></a-text>
+    </a-entity>
+
+    <a-entity id="structure" position="0 0 -15">
+        <a-box position="0 1.5 0" width="10" height="3" depth="0.2" color="#0a0a0a"></a-box>
+        <a-box position="0 3 5" width="10" height="0.1" depth="10" color="#050505"></a-box>
+        <a-entity position="0 4.5 4.9">
+            <a-plane width="1.5" height="2" color="#000" material="emissive: #ff0000; emissiveIntensity: 0.2"></a-plane>
+            <a-light type="point" color="red" intensity="0.8" distance="5"></a-light>
+        </a-entity>
+        <a-entity position="-2 0 2">
+            <a-box position="0 0.5 0" scale="1 1 0.2" color="#111"></a-box>
+            <a-box position="0 1.5 0.5" scale="1 1 0.2" color="#111"></a-box>
+            <a-box position="0 2.5 1" scale="1 1 0.2" color="#111"></a-box>
+        </a-entity>
+    </a-entity>
+
+    <a-entity position="0 2 0" particle-system="preset: dust; particleCount: 500; color: #fff; size: 0.1"></a-entity>
+
+    <a-entity light="type: ambient; intensity: 0.05"></a-entity>
+  </a-scene>
+
+  <script>
+    // Фикс для пояса (чтобы всегда был под камерой)
+    AFRAME.registerComponent('waist-belt', {
+      tick: function() {
+        const cam = document.getElementById('cam').object3D;
+        this.el.object3D.position.set(cam.position.x, cam.position.y - 0.7, cam.position.z);
+        this.el.object3D.rotation.y = cam.rotation.y;
+      }
+    });
+  </script>
+</body>
+</html>
